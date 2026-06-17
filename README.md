@@ -1,42 +1,59 @@
-# 🪐 NEXUS // EMOTION_CORE v1.5
+# 🪐 NEXUS // AI EMOTION DETECTOR & VOICE PROTOCOL
 
-A futuristic, highly responsive real-time AI Facial Analytics Dashboard built using vanilla JavaScript, Tailwind CSS v4, and `face-api.js`. The system performs client-side convolutional neural network inference directly inside the browser window to capture emotional baselines, shift interface states dynamically, and execute vocal telemetry readouts.
-
-## ⚡ Features
-- **Real-Time Edge Inference:** Runs a lightweight 320px neural mesh grid via `face-api.js` for zero-latency facial tracking.
-- **Dynamic CSS State Machine:** Smoothly shifts theme environments (Emerald, Indigo, Rose, Amber) based on the user's active emotional baseline.
-- **Adaptive Speech Synthesis Engine:** Utilizes local speech engines to provide conversational audio feedback, automatically adjusting pitch and rate on the fly based on facial matrix confidence scores.
-- **Local Voice Command Controller:** Actively handles mic streaming inputs via the browser's native Web Speech API, recognizing execution flags: `capture`, `status`, and `clear`.
-- **Fault-Tolerant Auto-Recovery:** Restarts the audio input streaming threads automatically if network drops or browser locks occur.
-
-## 🛠️ Tech Stack
-- **Frontend Layer:** HTML5, Tailwind CSS v4, FontAwesome 6
-- **AI Core Module:** `face-api.js` (TensorFlow.js backend)
-- **Voice System:** Native Web Speech API (`SpeechSynthesis` & `webkitSpeechRecognition`)
-
-## 🚀 Local Deployment Execution
-1. Clone this repository to your environment.
-2. Initialize a local development HTTP server from the root project directory:
-   ```bash
-   python -m http.server 8000
-3. Open your browser and navigate to: http://localhost:8000
-4. Set browser site permissions for Camera, Microphone, and Sound to Allow.
+An advanced, responsive, real-time AI Facial Analytics Dashboard built using vanilla JavaScript, Tailwind CSS v4, and `face-api.js`. The application runs Convolutional Neural Network (CNN) inference directly on the client-side browser thread to capture emotional baselines, shift system theme states dynamically, and execute localized audio telemetry.
 
 ---
 
-## 🚀 Step 3: Git Command Push Matrix
+## ⚡ Core Features
 
-Open your terminal in VS Code (where your server is running, or hit `Ctrl + C` to temporarily stop the server) and run these commands to initialize Git and send it to the cloud:
+* **Client-Side Edge Inference:** Deploys a lightweight 320px neural mesh grid via `face-api.js` for zero-latency, real-time facial expression tracking.
+* **Dynamic State Machine UI:** Automatically shifts the entire system color space (Emerald Green, Indigo Blue, Rose Red, Amber Yellow) to reflect active emotional intensities.
+* **Adaptive Vocal Feedback Engine:** Utilizes the browser's local Speech Synthesis pipeline to deliver natural, humanized conversational phrases, dynamically shifting speech pitch and cadence on the fly based on facial matrix confidence scores.
+* **Hands-Free Voice Command Controller:** Actively processes microphone input streams locally via the native Web Speech API (`webkitSpeechRecognition`), executing dedicated functional blocks via vocal keywords:
+  * `“Capture”` / `“Snapshot”` → Instantly freezes and appends the current facial frame to a live telemetry history grid.
+  * `“Status”` / `“Report”` → Triggers an on-demand audio system readout detailing current emotional baselines and confidence levels.
+  * `“Clear”` / `“Reset”` → Wipes the historical card gallery clean and re-injects empty tracking templates.
+* **Fault-Tolerant Auto-Recovery:** Embedded error hooks catch browser `network` hiccups or streaming timeout flags, automatically re-initializing the vocal command loop within a 1-second recovery window to guarantee 100% platform uptime.
+
+---
+
+## 🛠️ Architecture & Tech Stack
+
+* **Frontend Architecture:** HTML5, Tailwind CSS v4 (Futuristic Cyberpunk UI), FontAwesome 6 Icons
+* **Machine Learning Engine:** `face-api.js` (Optimized TensorFlow.js weight layers running over a `requestAnimationFrame` loop)
+* **Vocal Interface:** Local Web Speech API Core (`SpeechSynthesis` & `SpeechRecognition` pipelines)
+
+---
+
+## 🚀 Local Deployment & Execution
+
+Since the platform initializes real-time tracking streams and neural network model buffers, it must be run within a secure local server context (`http://localhost`) rather than directly from raw files (`file:///`).
+
+### 1. Clone the Workspace
+Clone the project repository to your local directory setup:
+```bash
+git clone [https://github.com/YOUR_GITHUB_USERNAME/emotion-detector.git](https://github.com/YOUR_GITHUB_USERNAME/emotion-detector.git)
+cd emotion-detector
+
+### 2. Launch the Development Server
+Initialize the native Python HTTP server module directly from your project directory root:
 
 ```bash
-# 1. Initialize Git in your folder
-git init
+python -m http.server 8000
 
-# 2. Stage all your clean files (HTML, CSS, JS, .gitignore, README)
-git add .
+### 3. Initialize the Client Interface
+Open your web browser and navigate to the active hosting port:
 
-# 3. Commit the code to your local timeline
-git commit -m "feat: complete interactive AI emotion detector with voice command routing"
+Plaintext
+http://localhost:8000
 
-# 4. Rename your default branch to main
-git branch -M main
+### 4. Authenticate Device Permissions
+When prompted by the browser framework, click Allow to unlock:
+
+Camera (For live neural mesh face tracking)
+
+Microphone (For local voice keyword recognition)
+
+Sound (Change browser setting to Allow if default profile suppresses autoplay synthesis)
+
+## 📋 System Metrics OverviewInference Pipeline Interval: ~66ms execution clock blocks (~15 frames per second matrix updates)Neural Threshold Floor: * Happy / Surprised / Neutral $\rightarrow$ 75% Confidence WallSad / Angry $\rightarrow$ 50% Confidence Wall (Optimized for quick macro-expression catching)Vocal Communication Buffer: 4-second structural safety lockouts to prevent overlapping speech synthesis collisions.
