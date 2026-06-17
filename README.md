@@ -54,3 +54,19 @@ The system continuously processes incoming voice streams against a specific lexi
 ├── 📄 style.css           # Tailwind CSS v4 Configuration & Pipeline Overrides
 ├── 📄 script.js          # Core JavaScript / CNN Execution & Telemetry Router
 └── 📄 .gitignore          # Environment/VCS Component Filter Matrix
+
+* **ML Model Weight Engine:** `face-api.js` (TensorFlow.js execution runtime)
+* **Iconographic Tokens:** FontAwesome 6 Core Asset Kits
+* **Audio Interconnects:** Native HTML5 `SpeechSynthesis` & `SpeechRecognition` engines
+
+---
+
+## 🚀 Local Deployment Engineering
+
+Because the software initializes device tracking layers and fetches cross-origin model weight partitions, it must operate within a secure web server context (`http://localhost`) rather than a simple layout directory (`file:///`).
+
+### 1. Project Directory Initialization
+Clone and change directory into your local runtime space:
+```bash
+git clone [https://github.com/YOUR_GITHUB_USERNAME/emotion-detector.git](https://github.com/YOUR_GITHUB_USERNAME/emotion-detector.git)
+cd emotion-detector
