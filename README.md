@@ -1,11 +1,11 @@
-# 🪐 NEXUS // COGNITIVE EMOTION TELEMETRY & VOICE CONTROL PROTOCOL
+# 🪐 AI EMOTION DETECTOR
 
 [![Engine](https://img.shields.io/badge/Engine-Vanilla%20JS-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![ML Core](https://img.shields.io/badge/ML%20Framework-face--api.js-blueviolet.svg)](https://github.com/justadudewhohacks/face-api.js)
 [![Styling](https://img.shields.io/badge/UI%20Framework-Tailwind%20CSS%20v4-ED1C24.svg)](https://tailwindcss.com)
 [![Deployment](https://img.shields.io/badge/Context-Local%20Secure%20Server-green.svg)](http://localhost:8000)
 
-NEXUS is an enterprise-grade, client-side facial expression analysis dashboard. By leveraging compressed weights from deep Convolutional Neural Networks (CNNs), the application executes high-frequency frame inference entirely within the browser sandbox. The platform features an automated reactive state-machine UI, an adaptive voice synthesis modulator, and an asynchronous local voice keyword controller.
+AI Emotion Detector is an enterprise-grade, client-side facial expression analysis dashboard. By leveraging compressed weights from deep Convolutional Neural Networks (CNNs), the application executes high-frequency frame inference entirely within the browser sandbox. The platform features an automated reactive state-machine UI, an adaptive voice synthesis modulator, and an asynchronous local voice keyword controller.
 
 ---
 

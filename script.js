@@ -1,31 +1,20 @@
-/**
- * NEXUS // EMOTION_CORE_v1.5_VOICE_COMMANDS
- * Real-Time Facial Analytics, Dynamic Audio Synthesis & Voice Command Controller
- */
-
 const video = document.getElementById('webcam');
 const statusText = document.getElementById('status');
 const gallery = document.getElementById('gallery');
 const galleryEmptyText = document.getElementById('gallery-empty');
 const captureCanvas = document.getElementById('capture-canvas');
 
-// State control tracking matrices
 let lastSpokenEmotion = "";
 let speechCooldownActive = false;
 let autoCaptureCooldown = false;
 
-// Speech Recognition Global Setup
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition;
 let isListening = false;
 
-// Global tracking variables for the voice status command readout
 let currentGlobalEmotion = "neutral";
 let currentGlobalConfidence = 0;
 
-/**
- * 1. INITIALIZATION: Load weights into active browser client memory threads
- */
 async function loadModels() {
     try {
         statusText.innerText = "CONNECTING_TO_NEURAL_GRID...";
@@ -44,16 +33,12 @@ async function loadModels() {
     }
 }
 
-/**
- * 2. HARDWARE HANDSHAKE: Activate webcam stream profile capture channel
- */
 function startVideo() {
     navigator.mediaDevices.getUserMedia({ video: {} })
         .then(stream => {
             video.srcObject = stream;
             statusText.innerText = "SYSTEM_ACTIVE // TRACKING_FACIAL_MATRICES";
             
-            // Send a blank sound wave block to pre-authenticate the browser's audio state
             const bootVoice = new SpeechSynthesisUtterance("");
             window.speechSynthesis.speak(bootVoice);
         })
@@ -63,9 +48,6 @@ function startVideo() {
         });
 }
 
-/**
- * 3. MAIN RUNTIME LOOP: Process image input vectors and pipe data downstream
- */
 video.addEventListener('play', () => {
     const canvas = faceapi.createCanvasFromMedia(video);
     document.querySelector('.video-wrapper').append(canvas);
@@ -111,11 +93,9 @@ video.addEventListener('play', () => {
                     }
                 });
 
-                // Save current states globally so the voice command engine can read them anytime
                 currentGlobalEmotion = dominantEmotion;
                 currentGlobalConfidence = maxConfidence;
 
-                // --- OPTIMIZED DYNAMIC THRESHOLD BARRIERS ---
                 let confidenceFloor = 0.75; 
                 if (dominantEmotion === 'sad' || dominantEmotion === 'angry') {
                     confidenceFloor = 0.50; 
@@ -124,7 +104,6 @@ video.addEventListener('play', () => {
                 if (maxConfidence > confidenceFloor) {
                     handleThemeShift(dominantEmotion);
                     
-                    // Passing maxConfidence down to calculate adaptive voice modulations
                     handleVoiceFeedback(dominantEmotion, maxConfidence);
                     
                     if ((dominantEmotion === 'surprised' || dominantEmotion === 'angry' || dominantEmotion === 'happy' || dominantEmotion === 'sad') && !autoCaptureCooldown) {
@@ -146,9 +125,6 @@ video.addEventListener('play', () => {
     }, 66); 
 });
 
-/**
- * FEATURE MODULE A: DYNAMIC CYBERPUNK THEME SHIFTER
- */
 function handleThemeShift(emotion) {
     const html = document.getElementById('app-html');
     const indicator = document.getElementById('status-indicator');
@@ -187,9 +163,6 @@ function handleThemeShift(emotion) {
     }
 }
 
-/**
- * FEATURE MODULE B: WARM & FRIENDLY DYNAMIC PITCH AUDIO MODULE
- */
 function handleVoiceFeedback(emotion, confidence) {
     if (speechCooldownActive || emotion === lastSpokenEmotion || emotion === 'neutral') return;
 
@@ -221,12 +194,11 @@ function handleVoiceFeedback(emotion, confidence) {
                 utterance.voice = friendlyVoice;
             }
 
-            // --- DYNAMIC PARAMETER MODULATION CONTEXT ---
             if (emotion === 'happy' || emotion === 'surprised') {
-                utterance.pitch = 0.95 + (confidence * 0.25); // Sounds lighter and up-beat
+                utterance.pitch = 0.95 + (confidence * 0.25); 
                 utterance.rate = 0.90 + (confidence * 0.15);  
             } else if (emotion === 'sad' || emotion === 'angry') {
-                utterance.pitch = 1.10 - (confidence * 0.15); // Sounds calm, soft, and gentle
+                utterance.pitch = 1.10 - (confidence * 0.15); 
                 utterance.rate = 1.00 - (confidence * 0.10);  
             }
 
@@ -245,9 +217,6 @@ function handleVoiceFeedback(emotion, confidence) {
     }
 }
 
-/**
- * FEATURE MODULE C: IMAGE SNAPSHOT GALLERY GENERATOR
- */
 function takeSnapshot(emotion, score) {
     autoCaptureCooldown = true;
     
@@ -291,12 +260,6 @@ function takeSnapshot(emotion, score) {
     setTimeout(() => { autoCaptureCooldown = false; }, 5000);
 }
 
-/**
- * FEATURE MODULE D: VOICE COMMAND CONTROLLER CORE
- */
-/**
- * FEATURE MODULE D: VOICE COMMAND CONTROLLER CORE (AUTO-RECOVERY PACK)
- */
 function initVoiceCommands() {
     if (!SpeechRecognition) {
         console.warn("Speech Recognition API not supported in this browser engine.");
@@ -317,14 +280,12 @@ function initVoiceCommands() {
     };
 
     recognition.onend = () => {
-        // If the server cut the line, force-restart it after a tiny 1-second recovery window
         if (isListening) {
             setTimeout(() => {
                 try { 
                     recognition.start(); 
                     console.log("🎙️ Microphone re-connected and listening...");
                 } catch (e) { 
-                    // Suppress message if already running
                 }
             }, 1000);
         }
@@ -333,7 +294,6 @@ function initVoiceCommands() {
     recognition.onerror = (err) => {
         console.warn("Speech recognition framework notice: ", err.error);
         
-        // If it's a network error, temporarily shut down and let onend handle the clean boot
         if (err.error === 'network') {
             try { recognition.stop(); } catch(e) {}
         }
@@ -348,11 +308,7 @@ function initVoiceCommands() {
     }
 }
 
-/**
- * VOICE COMMAND ROUTER MATRIX
- */
 function handleVoiceCommand(phrase) {
-    // 1. "CAPTURE" COMMAND
     if (phrase.includes("capture") || phrase.includes("snapshot")) {
         takeSnapshot(currentGlobalEmotion, currentGlobalConfidence);
         
@@ -360,7 +316,6 @@ function handleVoiceCommand(phrase) {
         window.speechSynthesis.speak(new SpeechSynthesisUtterance("Image captured."));
     }
     
-    // 2. "CLEAR" COMMAND
     else if (phrase.includes("clear") || phrase.includes("reset") || phrase.includes("wipe")) {
         gallery.innerHTML = '';
         
@@ -374,7 +329,6 @@ function handleVoiceCommand(phrase) {
         window.speechSynthesis.speak(new SpeechSynthesisUtterance("Gallery cleared."));
     }
     
-    // 3. "STATUS" COMMAND
     else if (phrase.includes("status") || phrase.includes("report") || phrase.includes("check")) {
         window.speechSynthesis.cancel();
         
@@ -390,17 +344,14 @@ function handleVoiceCommand(phrase) {
     }
 }
 
-// 5. SYSTEM TIMESTAMP METRIC CLOCK
 setInterval(() => {
     const now = new Date();
     document.getElementById('timestamp').innerText = `SYS_TIME // ${now.toLocaleTimeString()}`;
 }, 1000);
 
-// Initialize voice roster loading callbacks safely
 if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
     speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
-// Fire up both engines on load
 loadModels();
 initVoiceCommands();
