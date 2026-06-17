@@ -1,59 +1,56 @@
-# 🪐 NEXUS // AI EMOTION DETECTOR & VOICE PROTOCOL
+# 🪐 NEXUS // COGNITIVE EMOTION TELEMETRY & VOICE CONTROL PROTOCOL
 
-An advanced, responsive, real-time AI Facial Analytics Dashboard built using vanilla JavaScript, Tailwind CSS v4, and `face-api.js`. The application runs Convolutional Neural Network (CNN) inference directly on the client-side browser thread to capture emotional baselines, shift system theme states dynamically, and execute localized audio telemetry.
+[![Engine](https://img.shields.io/badge/Engine-Vanilla%20JS-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![ML Core](https://img.shields.io/badge/ML%20Framework-face--api.js-blueviolet.svg)](https://github.com/justadudewhohacks/face-api.js)
+[![Styling](https://img.shields.io/badge/UI%20Framework-Tailwind%20CSS%20v4-ED1C24.svg)](https://tailwindcss.com)
+[![Deployment](https://img.shields.io/badge/Context-Local%20Secure%20Server-green.svg)](http://localhost:8000)
 
----
-
-## ⚡ Core Features
-
-* **Client-Side Edge Inference:** Deploys a lightweight 320px neural mesh grid via `face-api.js` for zero-latency, real-time facial expression tracking.
-* **Dynamic State Machine UI:** Automatically shifts the entire system color space (Emerald Green, Indigo Blue, Rose Red, Amber Yellow) to reflect active emotional intensities.
-* **Adaptive Vocal Feedback Engine:** Utilizes the browser's local Speech Synthesis pipeline to deliver natural, humanized conversational phrases, dynamically shifting speech pitch and cadence on the fly based on facial matrix confidence scores.
-* **Hands-Free Voice Command Controller:** Actively processes microphone input streams locally via the native Web Speech API (`webkitSpeechRecognition`), executing dedicated functional blocks via vocal keywords:
-  * `“Capture”` / `“Snapshot”` → Instantly freezes and appends the current facial frame to a live telemetry history grid.
-  * `“Status”` / `“Report”` → Triggers an on-demand audio system readout detailing current emotional baselines and confidence levels.
-  * `“Clear”` / `“Reset”` → Wipes the historical card gallery clean and re-injects empty tracking templates.
-* **Fault-Tolerant Auto-Recovery:** Embedded error hooks catch browser `network` hiccups or streaming timeout flags, automatically re-initializing the vocal command loop within a 1-second recovery window to guarantee 100% platform uptime.
+NEXUS is an enterprise-grade, client-side facial expression analysis dashboard. By leveraging compressed weights from deep Convolutional Neural Networks (CNNs), the application executes high-frequency frame inference entirely within the browser sandbox. The platform features an automated reactive state-machine UI, an adaptive voice synthesis modulator, and an asynchronous local voice keyword controller.
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+## 🦾 System Architecture & Core Modules
 
-* **Frontend Architecture:** HTML5, Tailwind CSS v4 (Futuristic Cyberpunk UI), FontAwesome 6 Icons
-* **Machine Learning Engine:** `face-api.js` (Optimized TensorFlow.js weight layers running over a `requestAnimationFrame` loop)
-* **Vocal Interface:** Local Web Speech API Core (`SpeechSynthesis` & `SpeechRecognition` pipelines)
+### 1. Convolutional Neural Network (CNN) Edge Inference Pipeline
+The platform mounts a highly optimized `requestAnimationFrame` render loop coupled with a dual-tiered execution throttle (`setInterval` locked at `66ms` boundaries to protect memory overhead). 
+* **Input Layer:** `320px` responsive canvas projection matrices.
+* **Inference Core:** `faceapi.nets.tinyFaceDetector` + `faceapi.nets.faceExpressionNet`.
+* **Execution Interval:** `~15 Hz` frame telemetry updates for immediate visual feedback.
+
+### 2. Reactive State-Machine UI
+UI state mutations are entirely decoupled from the rendering tree. Based on classification outputs, the framework dynamically adjusts DOM node class profiles to match corresponding emotional frequencies:
+* 🔴 **Threat Matrix (Angry):** Deep rose accents, high-frequency pulsing indicators.
+* 🔵 **Low Mood Protocol (Sad):** Cool indigo themes, steady state blue telemetry.
+* 🟢 **Optimal Equilibrium (Happy):** Low-opacity emerald active workspace environments.
+* 🟡 **Anomalous Spike (Surprised):** High-contrast amber warnings.
+
+### 3. Adaptive Speech Synthesis Modulator
+Bypasses basic static configurations to calculate audio inflection arrays on the fly. Real-time classification confidence parameters ($c \in [0.0, 1.0]$) map directly to active speech synthesis variables:
+* **High-Confidence Positives ($Happy$/$Surprised$):** Pitch and speech rate scale lineally up to $+25\%$ to simulate natural human engagement.
+* **High-Confidence Negatives ($Sad$/$Angry$):** Voice pitch falls dynamically to a deep, soft tone to reduce acoustic intensity.
+
+### 4. Fault-Tolerant Voice Command Router
+Monitors persistent microphone capture arrays using the browser's local Web Speech API (`webkitSpeechRecognition`). Handles native browser network interrupts via a 1000ms automated recovery loop to ensure non-blocking operation.
 
 ---
 
-## 🚀 Local Deployment & Execution
+## 📋 Vocal Keyword Control Matrix
 
-Since the platform initializes real-time tracking streams and neural network model buffers, it must be run within a secure local server context (`http://localhost`) rather than directly from raw files (`file:///`).
+The system continuously processes incoming voice streams against a specific lexical mapping protocol to execute localized operations:
 
-### 1. Clone the Workspace
-Clone the project repository to your local directory setup:
-```bash
-git clone [https://github.com/YOUR_GITHUB_USERNAME/emotion-detector.git](https://github.com/YOUR_GITHUB_USERNAME/emotion-detector.git)
-cd emotion-detector
+| Voice Command Keyword | Target Subroutine Triggered | System Verbal Confirmation Response |
+| :--- | :--- | :--- |
+| `“capture”` / `“snapshot”` | `takeSnapshot()` Canvas Frame Sync | `"Image captured."` |
+| `“status”` / `“report”` | Global State Classification Metrics Dump | `"Current emotion is [Emotion] at [X]% confidence."` |
+| `“clear”` / `“reset”` | `gallery.innerHTML` Virtual Node Flush | `"Gallery cleared."` |
 
-### 2. Launch the Development Server
-Initialize the native Python HTTP server module directly from your project directory root:
+---
 
-```bash
-python -m http.server 8000
+## 🛠️ Technical Specification & Dependencies
 
-### 3. Initialize the Client Interface
-Open your web browser and navigate to the active hosting port:
-
-Plaintext
-http://localhost:8000
-
-### 4. Authenticate Device Permissions
-When prompted by the browser framework, click Allow to unlock:
-
-Camera (For live neural mesh face tracking)
-
-Microphone (For local voice keyword recognition)
-
-Sound (Change browser setting to Allow if default profile suppresses autoplay synthesis)
-
-## 📋 System Metrics OverviewInference Pipeline Interval: ~66ms execution clock blocks (~15 frames per second matrix updates)Neural Threshold Floor: * Happy / Surprised / Neutral $\rightarrow$ 75% Confidence WallSad / Angry $\rightarrow$ 50% Confidence Wall (Optimized for quick macro-expression catching)Vocal Communication Buffer: 4-second structural safety lockouts to prevent overlapping speech synthesis collisions.
+```text
+📁 emotion-detector/
+├── 📄 index.html          # Shell Layer & Grid UI Template
+├── 📄 style.css           # Tailwind CSS v4 Configuration & Pipeline Overrides
+├── 📄 script.js          # Core JavaScript / CNN Execution & Telemetry Router
+└── 📄 .gitignore          # Environment/VCS Component Filter Matrix
